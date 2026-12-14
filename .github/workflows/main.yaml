@@ -41,7 +41,7 @@ jobs:
       - name: Dump Build Logs
         if: always()
         run: |
-          if (test -a _build/html/reports/*log); then cat _build/html/reports/*log ; fi
+          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
 
       - name: Save Build Folder
         if: always()

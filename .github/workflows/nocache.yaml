@@ -38,4 +38,4 @@ jobs:
       - name: Dump Build Logs
         if: steps.jb-build.outcome == 'failure'
         run: |
-          cat _build/html/reports/**/*.log
+          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
