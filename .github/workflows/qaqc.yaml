@@ -1,4 +1,4 @@
-name: QualityContol
+name: QualityControl
 
 on:
   workflow_dispatch:
@@ -8,22 +8,41 @@ on:
     paths-ignore:
       - '.devcontainer/**'
 
+permissions:
+  contents: read # checkout only
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # Fails if a `uses:` changed without re-running `gh actions-lock`,
+  # or if a locked tag no longer points at its locked commit
+  actions-lockfile:
+    name: Verify actions lockfile
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - run: gh actions-lock --verify
+
   quality-control:
+    name: quality-control
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: ./.github/actions/setup-pixi
+      - uses: $/.github/actions/setup-pixi
 
       # borrowed from https://github.com/ProjectPythia/pythia-foundations/blob/main/.github/workflows/link-checker.yaml
       - name: Disable Notebook Execution Before Linkcheck
-        if: always()
         shell: python
         run: |
           import yaml
@@ -37,6 +56,5 @@ jobs:
       - name: Check External Links
         timeout-minutes: 5
         continue-on-error: true
-        if: always()
         run: |
           jupyter-book build ./ --builder linkcheck
