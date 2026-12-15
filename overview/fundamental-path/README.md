@@ -2,9 +2,7 @@
 
 # Fundamental Path
 
-This syllabus comes from Scipy 2022 tutorial workshop.
-This path covers fundamental Xarray concepts with
-increasingly complex real-world data analysis tasks.
+This syllabus comes from Scipy 2022 tutorial workshop. This path covers fundamental Xarray concepts with increasingly complex real-world data analysis tasks.
 
 The tutorial was organized by:
 
@@ -15,8 +13,7 @@ The tutorial was organized by:
 - Anderson Banihirwe (CarbonPlan)
 - Tom Nicholas (Lamont-Doherty Earth Observatory)
 
-Launch cloud-hosted Jupyter Lab environment:
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/xarray-contrib/xarray-tutorial/HEAD?labpath=overview/fundamental-path/index.ipynb)
+Launch cloud-hosted Jupyter Lab environment: [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/xarray-contrib/xarray-tutorial/HEAD?labpath=overview/fundamental-path/index.ipynb)
 
 ## Topics
 

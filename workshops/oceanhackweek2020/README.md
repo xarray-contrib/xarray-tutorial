@@ -4,8 +4,7 @@ Presented August 2020 at [OceanHackWeek](https://oceanhackweek.github.io) by Dee
 
 This 45-minute tutorial covers the basics of Xarray data structures.
 
-Video Recording:
-https://www.youtube.com/watch?v=q020HHnGAWo
+Video Recording: https://www.youtube.com/watch?v=q020HHnGAWo
 
 By the end of the lesson, we will be able to:
 
