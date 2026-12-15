@@ -4,34 +4,25 @@
 
 📖 On this Jupyter Book website you'll find easy-to-run tutorial notebooks for Xarray. Whether you're new to Xarray or a seasoned user we hope you'll learn something new and get a head start on your own projects by exploring this material!
 
-`````{grid}
-:class-container: text-center
-:gutter: 3
+`````{grid} 1 1 3 3
 
 ````{grid-item-card}
-:link: overview/get-started
-:link-type: doc
-```{card-header}
-Get started! 🚀
-```
+:link: overview/get-started.md
+:header: Get started! 🚀
 
 Learn how to navigate the tutorials and run code examples interactively
 ````
 
 ````{grid-item-card}
 :link: https://www.youtube.com/channel/UCBlxVSA6xQXeb-i4GgTlO7g
-```{card-header}
-Watch videos 🎬
-```
+:header: Watch videos 🎬
 
 Live walk-throughs of this material and more on Xarray's YouTube Channel
 ````
 
 ````{grid-item-card}
 :link: https://docs.xarray.dev/en/stable/get-help/help-diagram.html#help-flowchart
-```{card-header}
-Get involved 🙋
-```
+:header: Get involved 🙋
 
 Ask questions and participate in the Xarray community!
 ````
@@ -49,5 +40,5 @@ This website is the result of many contributions from the Xarray community! We'r
 ## Bibliography
 
 ```{bibliography}
-:style: plain
+
 ```
