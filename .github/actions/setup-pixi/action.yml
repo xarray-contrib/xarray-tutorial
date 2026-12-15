@@ -4,7 +4,8 @@ description: 'Create Python environment for GitHub Action Job'
 runs:
   using: 'composite'
   steps:
-    - uses: prefix-dev/setup-pixi@v0.8.10
+    # Pinned via .github/workflows/actions.lock (callers use `$/.github/actions/setup-pixi`)
+    - uses: prefix-dev/setup-pixi@v0.11.3 # zizmor: ignore[unpinned-uses]
       with:
         manifest-path: pyproject.toml
         cache: true

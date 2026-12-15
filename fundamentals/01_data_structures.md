@@ -1,24 +1,10 @@
 # Data Structures
 
-Multi-dimensional (a.k.a. N-dimensional, ND) arrays (sometimes called “tensors”)
-are an essential part of computational science. They are encountered in a wide
-range of fields, including physics, astronomy, geoscience, bioinformatics,
-engineering, finance, and deep learning. In Python, [NumPy](https://numpy.org/)
-provides the fundamental data structure and API for working with raw ND arrays.
-However, real-world datasets are usually more than just raw numbers; they have
-labels which encode information about how the array values map to locations in
-space, time, etc.
+Multi-dimensional (a.k.a. N-dimensional, ND) arrays (sometimes called “tensors”) are an essential part of computational science. They are encountered in a wide range of fields, including physics, astronomy, geoscience, bioinformatics, engineering, finance, and deep learning. In Python, [NumPy](https://numpy.org/) provides the fundamental data structure and API for working with raw ND arrays. However, real-world datasets are usually more than just raw numbers; they have labels which encode information about how the array values map to locations in space, time, etc.
 
-The N-dimensional nature of Xarray’s data structures makes it suitable for
-dealing with multi-dimensional scientific data, and its use of dimension names
-instead of axis labels (`dim='time'` instead of `axis=0`) makes such arrays much
-more manageable than the raw NumPy ndarray: with Xarray, you don’t need to keep
-track of the order of an array’s dimensions or insert dummy dimensions of size 1
-to align arrays (e.g., using np.newaxis).
+The N-dimensional nature of Xarray’s data structures makes it suitable for dealing with multi-dimensional scientific data, and its use of dimension names instead of axis labels (`dim='time'` instead of `axis=0`) makes such arrays much more manageable than the raw NumPy ndarray: with Xarray, you don’t need to keep track of the order of an array’s dimensions or insert dummy dimensions of size 1 to align arrays (e.g., using np.newaxis).
 
-The immediate payoff of using Xarray is that you’ll write less code. The
-long-term payoff is that you’ll understand what you were thinking when you come
-back to look at it weeks or months later.
+The immediate payoff of using Xarray is that you’ll write less code. The long-term payoff is that you’ll understand what you were thinking when you come back to look at it weeks or months later.
 
 ## Example: Weather forecast
 
@@ -26,29 +12,21 @@ Here is an example of how we might structure a dataset for a weather forecast:
 
 <img src="https://docs.xarray.dev/en/stable/_images/dataset-diagram.png" align="center" width="80%">
 
-You'll notice multiple data variables (temperature, precipitation), coordinate
-variables (latitude, longitude), and dimensions (x, y, t). We'll cover how these
-fit into Xarray's data structures below.
+You'll notice multiple data variables (temperature, precipitation), coordinate variables (latitude, longitude), and dimensions (x, y, t). We'll cover how these fit into Xarray's data structures below.
 
-Xarray doesn’t just keep track of labels on arrays – it uses them to provide a
-powerful and concise interface. For example:
+Xarray doesn’t just keep track of labels on arrays – it uses them to provide a powerful and concise interface. For example:
 
 - Apply operations over dimensions by name: `x.sum('time')`.
 
-- Select values by label (or logical location) instead of integer location:
-  `x.loc['2014-01-01']` or `x.sel(time='2014-01-01')`.
+- Select values by label (or logical location) instead of integer location: `x.loc['2014-01-01']` or `x.sel(time='2014-01-01')`.
 
-- Mathematical operations (e.g., `x - y`) vectorize across multiple dimensions
-  (array broadcasting) based on dimension names, not shape.
+- Mathematical operations (e.g., `x - y`) vectorize across multiple dimensions (array broadcasting) based on dimension names, not shape.
 
-- Easily use the split-apply-combine paradigm with groupby:
-  `x.groupby('time.dayofyear').mean()`.
+- Easily use the split-apply-combine paradigm with groupby: `x.groupby('time.dayofyear').mean()`.
 
-- Database-like alignment based on coordinate labels that smoothly handles
-  missing values: `x, y = xr.align(x, y, join='outer')`.
+- Database-like alignment based on coordinate labels that smoothly handles missing values: `x, y = xr.align(x, y, join='outer')`.
 
-- Keep track of arbitrary metadata in the form of a Python dictionary:
-  `x.attrs`.
+- Keep track of arbitrary metadata in the form of a Python dictionary: `x.attrs`.
 
 ## Example: Mosquito genetics
 
