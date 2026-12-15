@@ -22,7 +22,7 @@ You can access a recording of this tutorial [here](https://www.youtube.com/watch
 
 ### Running Locally
 
-See instructions to set up the environment for running the tutorial material [here](get-started).
+See instructions to set up the environment for running the tutorial material [here](#get-started).
 
 ### Github Codespaces
 
@@ -44,31 +44,31 @@ Once your codespace is launched, the following happens:
 ## Outline
 
 ```{dropdown} Introduction
-{doc}`../../overview/get-started`
+[](../../overview/get-started.md)
 ```
 
 ```{dropdown} Indexing
-{doc}`../../fundamentals/02.1_indexing_Basic`
+[](../../fundamentals/02.1_indexing_Basic.ipynb)
 
-{doc}`../../intermediate/indexing/advanced-indexing`
+[](../../intermediate/indexing/advanced-indexing.ipynb)
 
-{doc}`../../intermediate/indexing/boolean-masking-indexing`
+[](../../intermediate/indexing/boolean-masking-indexing.ipynb)
 ```
 
 ```{dropdown} Computational Patterns
-{doc}`../../intermediate/computation/01-high-level-computation-patterns`
+[](../../intermediate/computation/01-high-level-computation-patterns.ipynb)
 ```
 
 ```{dropdown} Wrapping other arrays: dask
-{doc}`../../intermediate/xarray_and_dask`
+[](../../intermediate/xarray_and_dask.ipynb)
 ```
 
 ```{dropdown} Wrapping custom computation
-{doc}`../../advanced/apply_ufunc/simple_numpy_apply_ufunc`
+[](../../advanced/apply_ufunc/simple_numpy_apply_ufunc.ipynb)
 
-{doc}`../../advanced/apply_ufunc/core-dimensions`
+[](../../advanced/apply_ufunc/core-dimensions.ipynb)
 
-{doc}`../../advanced/apply_ufunc/complex-output-numpy`
+[](../../advanced/apply_ufunc/complex-output-numpy.ipynb)
 
-{doc}`Explore the remaining material <../../advanced/apply_ufunc/apply_ufunc>`
+[Explore the remaining material](../../advanced/apply_ufunc/apply_ufunc.md)
 ```
