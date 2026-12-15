@@ -1,7 +1,6 @@
 # Intermediate Path
 
-This learning path was presented at SciPy 2023. It covers intermediate
-and more advanced topics and is a good follow-on from the [Fundamental Path](fundamental-path)
+This learning path was presented at SciPy 2023. It covers intermediate and more advanced topics and is a good follow-on from the [Fundamental Path](fundamental-path)
 
 The tutorial was organized by:
 
