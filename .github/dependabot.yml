@@ -1,9 +1,16 @@
-# Regularly update Docker tags and Actions steps
+# Keep GitHub Actions (and .github/workflows/actions.lock) up to date
 version: 2
 updates:
   - package-ecosystem: 'github-actions'
-    directory: '/.github'
+    # '/' scans .github/workflows; the composite action needs its own entry
+    directories:
+      - '/'
+      - '/.github/actions/*'
     schedule:
       interval: 'monthly'
     cooldown:
       default-days: 7
+    groups:
+      actions:
+        patterns:
+          - '*'
