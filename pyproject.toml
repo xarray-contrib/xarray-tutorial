@@ -60,15 +60,16 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 [tool.pixi.pypi-dependencies]
 
 [tool.pixi.tasks]
-tutorial = "jupyter lab --LabApp.default_url='/lab/tree/overview/xarray-in-45-min.ipynb'"
-build = "jupyter-book build ./ --warningiserror --keep-going"
-precommit = "pre-commit run --all"
-checklinks = "jupyter-book build ./ --builder linkcheck"
-clear-cache = "jupyter-book clean ."
+tutorial = { cmd = "jupyter lab --LabApp.default_url='/lab/tree/overview/xarray-in-45-min.ipynb'", description = "Launch JupyterLab at the 'Xarray in 45 minutes' notebook" }
+build = { cmd = "jupyter-book build ./ --warningiserror --keep-going", description = "Build the website (executes notebooks), failing on warnings" }
+precommit = { cmd = "pre-commit run --all", description = "Run all pre-commit hooks (formatting, linting) on all files" }
+zizmor = { cmd = "pre-commit run zizmor --all-files", description = "Lint GitHub Actions workflows for security issues" }
+checklinks = { cmd = "jupyter-book build ./ --builder linkcheck", description = "Check external links in the website" }
 # To clear a specific notebook pass ID number: jcache cache -p _build/.jupyter_cache remove 28
 # To clear all cached notebooks: jupyter-book clean . --all"
+clear-cache = { cmd = "jupyter-book clean .", description = "Remove built HTML (keeps executed notebook cache)" }
 watch = { cmd = "jupyter-book config sphinx ./ && sphinx-autobuild ./ _build/html -b html --re-ignore '_build/.*'", description = "Build and serve with live reload" }
-list-cache = "jcache cache -p _build/.jupyter_cache list"
+list-cache = { cmd = "jcache cache -p _build/.jupyter_cache list", description = "List cached executed notebooks and their IDs" }
 
 [tool.pixi.dependencies]
 jupyter-book = ">=1.0.4.post1,<2"

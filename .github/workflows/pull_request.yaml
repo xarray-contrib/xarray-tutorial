@@ -6,27 +6,39 @@ on:
     paths-ignore:
       - '.devcontainer/**'
 
+permissions:
+  contents: read # checkout only
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  # NOTE: job id and name must stay 'preview'; surge_preview.yml links to this check by that name
   preview:
+    name: preview
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         if: github.event.action != 'closed'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup JupyterBook Cache
         if: github.event.action != 'closed'
-        uses: actions/cache@v4
+        uses: actions/cache@v6.1.0
         with:
           path: _build
-          # NOTE: change key to "jupyterbook-DATE" to force rebuilding cache
-          key: jupyterbook-20250701
+          # A new cache is saved whenever book content or the pixi environment changes. Restoring the
+          # closest match for the same environment means only changed notebooks re-execute.
+          # NOTE: bump "v1" to force re-executing every notebook
+          key: jupyterbook-v1-${{ hashFiles('pixi.lock') }}-${{ hashFiles('**/*.ipynb', '**/*.md', '_config.yml', '_toc.yml') }}
+          restore-keys: |
+            jupyterbook-v1-${{ hashFiles('pixi.lock') }}-
 
-      - uses: ./.github/actions/setup-pixi
+      - uses: $/.github/actions/setup-pixi
+        if: github.event.action != 'closed'
 
       - name: Build JupyterBook
         if: github.event.action != 'closed'
@@ -34,13 +46,13 @@ jobs:
           jupyter-book build ./ --warningiserror --keep-going
 
       - name: Dump Build Logs
-        if: github.event.action != 'closed'
+        if: always() && github.event.action != 'closed'
         run: |
-          if (test -a _build/html/reports/*log); then cat _build/html/reports/*log ; fi
+          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
 
       - name: Upload artifact
         if: github.event.action != 'closed'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: html
           path: _build/html
