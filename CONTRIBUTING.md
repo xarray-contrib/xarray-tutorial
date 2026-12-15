@@ -4,16 +4,34 @@ This tutorial repository is a great opportunity to start contributing to Xarray.
 
 - Report bugs, request features or submit feedback as a [GitHub Issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues). First check existing [issues](https://github.com/xarray-contrib/xarray-tutorial/issues) !
 
-- Make fixes, add content or improvements using [GitHub Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), the sections below go over this process in more detail:
+- Make fixes, add content or improvements using [GitHub Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), the sections below go over this process in more detail.
+
+## Consider opening an issue before a pull request
+
+Small, clear-cut fixes can go straight to a pull request:
+
+- typos and grammar mistakes
+- broken links
+- code that errors or no longer matches current Xarray behavior
+
+For anything larger, we recommend opening an [issue](https://github.com/xarray-contrib/xarray-tutorial/issues) first to discuss it with maintainers before you start writing. For example:
+
+- new notebooks, pages or sections
+- rewriting or restructuring existing content
+- stylistic changes, such as rewording, reformatting or changing how examples are written
+- changes to the build, CI or environment
+
+Agreeing on the approach first can save you time and helps keep the tutorial consistent.
+
+Keep each pull request small and focused on one change, and reference the related issue in its description (e.g. "Closes #123").
 
 ```{seealso}
-The Project Pythia Foundations material on  [Github](https://foundations.projectpythia.org/foundations/getting-started-github.html) and Github workflows is a great place to start if you are new to this.
+The Project Pythia Foundations material on [GitHub](https://foundations.projectpythia.org/foundations/getting-started-github.html) and GitHub workflows is a great place to start if you are new to this.
 ```
 
 ## Content Guidelines
 
-Please note that examples submitted to this repository should follow these
-guidelines:
+Please note that examples submitted to this repository should follow these guidelines:
 
 1. Run top-to-bottom without intervention from the user
 1. Not require external data sources that may disappear over time (external data sources that are highly unlikely to disappear are fine). Small datasets for tutorial purposes can be added [here](https://github.com/pydata/xarray-data/) if necessary.
@@ -21,6 +39,12 @@ guidelines:
 1. Be clear and contain enough prose to explain the topic at hand
 1. Be concise and limited to one or two topics, such that a reader can get through the example within a few minutes of reading
 1. Be of general relevance to Xarray users, and so not too specific on a particular problem or use case.
+
+Some practical notes on how the website is built:
+
+- Only pages listed in [`_toc.yml`](https://github.com/xarray-contrib/xarray-tutorial/blob/main/_toc.yml) are built, so add new pages there.
+- If you move or rename a page, add an entry to `rediraffe_redirects` in `_config.yml` so old links keep working.
+- Notebook outputs are stripped automatically when you commit (by the `nbstripout` pre-commit hook). Outputs on the website come from executing notebooks during the build.
 
 ## Contribution process
 
@@ -31,6 +55,7 @@ We recommend first forking this repository and creating a local copy:
 ```
 git clone https://github.com/YOURACCOUNT/xarray-tutorial.git
 cd xarray-tutorial
+git remote add upstream https://github.com/xarray-contrib/xarray-tutorial.git
 ```
 
 ### Create a Python environment
@@ -43,6 +68,7 @@ We also use [pre-commit hooks](https://pre-commit.com) to run styling and other 
 
 ```
 pixi install
+pixi run pre-commit install
 pixi shell  # exit
 ```
 
@@ -56,7 +82,7 @@ pre-commit install
 
 ### Add content
 
-Develop your new content on a branch. See [JupyterBook Docs](https://jupyterbook.org/en/stable/intro.html) for guides on adding `.md`, `.ipynb` and other content.
+Develop your new content on a branch. See [Jupyter Book Docs](https://jupyterbook.org/en/stable/intro.html) for guides on adding `.md`, `.ipynb` and other content.
 
 ```
 git checkout -b newcontent
@@ -66,11 +92,21 @@ git commit -m "added pages x,y and improved z"
 
 ### Preview your changes
 
-Running jupyterbook will execute notebooks and render HTML pages for the website. Be sure to fix any execution errors and preview the website in your web browser to make sure everything looks good!
+Running Jupyter Book will execute notebooks and render HTML pages for the website. Be sure to fix any execution errors and preview the website in your web browser (open `_build/html/index.html`) to make sure everything looks good!
 
 ```
-jupyter-book build ./ --warningiserror --keep-going
-# Or "pixi run build"
+pixi run build
+# Or "jupyter-book build ./ --warningiserror --keep-going"
+```
+
+Executed notebooks are cached, so only notebooks you changed re-execute on later builds. Other useful commands:
+
+```
+pixi run watch        # build and serve with live reload
+pixi run precommit    # run all formatting and linting checks
+pixi run checklinks   # check external links
+pixi run clear-cache  # remove built HTML
+pixi task list        # list all available tasks
 ```
 
 ### Open a pull request
@@ -79,7 +115,7 @@ jupyter-book build ./ --warningiserror --keep-going
 git push
 ```
 
-Follow the link reported in a terminal to open a pull request!
+Follow the link reported in a terminal to open a pull request! Once opened, GitHub Actions will build the website and post a link to a preview of your changes.
 
 ## Instructions for environment management
 
@@ -94,15 +130,27 @@ pixi install
 pixi shell # activate environment, "exit" to deactivate
 ```
 
+Add a new dependency (this updates both `pyproject.toml` and `pixi.lock`):
+
+```
+pixi add <package>
+```
+
 Upgrade all packages to latest versions:
 
 ```
 pixi upgrade
 ```
 
-## Render conda/mamba environment files
+### Render conda/mamba environment files
+
+The conda environment file used by Binder and the conda instructions above is generated from the pixi workspace. Regenerate it after changing dependencies:
 
 ```
-pixi project export conda-environment -p linux-64 .binder/environment.yml
-pixi project export conda-explicit-spec -p linux-64 /tmp
+pixi workspace export conda-environment -p linux-64 .binder/environment.yml
+pixi workspace export conda-explicit-spec -p linux-64 /tmp
 ```
+
+## Using AI tools
+
+If you use AI coding assistants, the repository's [`AGENTS.md`](https://github.com/xarray-contrib/xarray-tutorial/blob/main/AGENTS.md) gives them project-specific instructions. You are responsible for reviewing, running and understanding any content you submit.
