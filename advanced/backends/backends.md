@@ -10,12 +10,9 @@ import xarray as xr
 xr.open_dataset("my_file.grib", engine="cfgrib")
 ```
 
-Navigating Xarray backends can be confusing,
-so we recommend checking out [this flow chart](https://docs.xarray.dev/en/stable/user-guide/io.html)
-to help you figure out which engine you need and how to use it.
+Navigating Xarray backends can be confusing, so we recommend checking out [this flow chart](https://docs.xarray.dev/en/stable/user-guide/io.html) to help you figure out which engine you need and how to use it.
 
-You can see what backends are currently available in your working environment
-with `xarray.backends.list_engines()`.
+You can see what backends are currently available in your working environment with `xarray.backends.list_engines()`.
 
 ## Why use the Xarray backend API to write your own backend?
 

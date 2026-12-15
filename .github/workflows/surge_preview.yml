@@ -1,22 +1,27 @@
 name: Pull Request Preview
 
+# NOTE: workflow_run is used deliberately so fork PRs can get previews. This workflow never
+# checks out or executes PR code; it only uploads the built static HTML artifact to Surge.
 on:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: ['Pull Request Build']
     types:
       - completed
 
-permissions:
-  pull-requests: write # allow surge-preview to create/update PR comments
+permissions: {}
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.id }}
   cancel-in-progress: true
 
 jobs:
-  # NOTE: match job name in pull_request.yaml
+  # NOTE: job id and name must stay 'preview': surge-preview uses the job id in the preview URL
+  # and to find the 'preview' build check from pull_request.yaml
   preview:
+    name: preview
     runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write # allow surge-preview to create/update PR comments
     if: ${{ github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success' }}
 
     steps:
@@ -24,15 +29,18 @@ jobs:
       - run: mkdir html
 
       # Download built HTML from PR Build workflow
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8.0.2
         continue-on-error: true
         with:
+          # NOTE: explicit name+path so files land in html/ (v8 extracts a lone artifact directly into path)
+          name: html
+          path: html
           github-token: ${{ github.token }}
           run-id: ${{ github.event.workflow_run.id }}
 
       - name: Manage Surge.sh Deployment
         id: preview_step
-        uses: afc163/surge-preview@v1
+        uses: afc163/surge-preview@v1.13.0
         with:
           surge_token: ${{ secrets.SURGE_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
