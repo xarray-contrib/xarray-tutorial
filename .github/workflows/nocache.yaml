@@ -3,6 +3,9 @@ name: Rebuild Entire Jupyter Book on all Platforms
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read # checkout only
+
 # Allow one concurrent deployment
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,9 +22,11 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: ./.github/actions/setup-pixi
+      - uses: $/.github/actions/setup-pixi
 
       # https://github.com/xarray-contrib/xarray-tutorial/issues/311
       - name: Configure graphviz
@@ -38,4 +43,4 @@ jobs:
       - name: Dump Build Logs
         if: steps.jb-build.outcome == 'failure'
         run: |
-          cat _build/html/reports/**/*.log
+          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
