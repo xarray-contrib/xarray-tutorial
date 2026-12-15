@@ -1,6 +1,6 @@
 # Intermediate Path
 
-This learning path was presented at SciPy 2023. It covers intermediate and more advanced topics and is a good follow-on from the [Fundamental Path](fundamental-path)
+This learning path was presented at SciPy 2023. It covers intermediate and more advanced topics and is a good follow-on from the [Fundamental Path](#fundamental-path)
 
 The tutorial was organized by:
 
@@ -15,27 +15,27 @@ The tutorial was organized by:
 ## Outline
 
 ```{dropdown} Introduction
-{doc}`../../overview/get-started`
+[](../../overview/get-started.md)
 ```
 
 ```{dropdown} Indexing
-{doc}`../../intermediate/indexing/advanced-indexing`
+[](../../intermediate/indexing/advanced-indexing.ipynb)
 ```
 
 ```{dropdown} Computational Patterns
-{doc}`../../intermediate/computation/01-high-level-computation-patterns`
+[](../../intermediate/computation/01-high-level-computation-patterns.ipynb)
 ```
 
 ```{dropdown} Wrapping other arrays: dask
-{doc}`../../intermediate/xarray_and_dask`
+[](../../intermediate/xarray_and_dask.ipynb)
 ```
 
 ```{dropdown} Wrapping custom computation
-{doc}`../../advanced/apply_ufunc/simple_numpy_apply_ufunc`
+[](../../advanced/apply_ufunc/simple_numpy_apply_ufunc.ipynb)
 
-{doc}`../../advanced/apply_ufunc/core-dimensions`
+[](../../advanced/apply_ufunc/core-dimensions.ipynb)
 
-{doc}`../../advanced/apply_ufunc/complex-output-numpy`
+[](../../advanced/apply_ufunc/complex-output-numpy.ipynb)
 
-{doc}`Explore the remaining material <../../advanced/apply_ufunc/apply_ufunc>`
+[Explore the remaining material](../../advanced/apply_ufunc/apply_ufunc.md)
 ```

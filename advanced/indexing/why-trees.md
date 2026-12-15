@@ -36,9 +36,8 @@ Let's start with a simple 1D example:
 **The problem:** What temperature is it at 4.7 km? We need to find the nearest measurement.
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -63,9 +62,8 @@ plt.show()
 The naive approach checks the distance to every point:
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 # === Configuration: change this to explore different queries ===
 query = 4.7
 
@@ -107,9 +105,8 @@ With 7 points this is fine, but with millions of points this becomes slow.
 **The solution:** Pre-compute a tree structure that partitions the space. In 1D, this is essentially a binary search tree - each split divides the remaining points in half:
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 from scipy.spatial import KDTree
 from matplotlib.patches import Rectangle
 
@@ -262,9 +259,8 @@ print(f"Comparisons needed: ~{len(path_nodes)} (log₂({len(locations)}) ≈ 3)"
 The same idea works in higher dimensions. Now our measurements are scattered across a 2D area:
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 # 2D example: temperature measurements scattered across an area
 from matplotlib.patches import Rectangle
 
@@ -422,9 +418,8 @@ print(f"Total: 2 splits + {len(final_candidates)} comparisons = {2 + len(final_c
 The same principle extends to 3D, 4D, and beyond. Here's how the number of comparisons scales:
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 # How comparisons scale with data size
 data_sizes = np.array([10, 100, 1000, 10000, 100000, 1000000])
 naive_comparisons = data_sizes  # O(n)
@@ -468,9 +463,8 @@ But for **latitude/longitude coordinates**, Euclidean distance over degrees is w
 This means a KD-tree treating lat/lon as flat coordinates will systematically pick the **wrong** nearest neighbor at high latitudes:
 
 ```{code-cell} ipython3
----
-tags: [hide-input]
----
+:tags: hide-input
+
 # Visualize haversine vs Euclidean - 2D circle diagram
 from sklearn.neighbors import BallTree
 

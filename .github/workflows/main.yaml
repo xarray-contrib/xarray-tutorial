@@ -5,6 +5,8 @@ on:
     branches: main
     paths-ignore:
       - '.devcontainer/**'
+  # Lets forks publish any branch to their own GitHub Pages for previews
+  workflow_dispatch:
 
 permissions:
   contents: read # checkout only; deploy job below gets Pages permissions
@@ -31,21 +33,24 @@ jobs:
           path: _build
           # A new cache is saved whenever book content or the pixi environment changes. Restoring the
           # closest match for the same environment means only changed notebooks re-execute.
-          # NOTE: bump "v1" to force re-executing every notebook
-          key: jupyterbook-v1-${{ hashFiles('pixi.lock') }}-${{ hashFiles('**/*.ipynb', '**/*.md', '_config.yml', '_toc.yml') }}
+          # NOTE: bump "v2" to force re-executing every notebook
+          key: jupyterbook-v2-${{ hashFiles('pixi.lock') }}-${{ hashFiles('**/*.ipynb', '**/*.md', 'myst.yml') }}
           restore-keys: |
-            jupyterbook-v1-${{ hashFiles('pixi.lock') }}-
+            jupyterbook-v2-${{ hashFiles('pixi.lock') }}-
 
       - uses: $/.github/actions/setup-pixi
 
-      - name: Build JupyterBook
+      - name: Build Jupyter Book
+        env:
+          # tutorial.xarray.dev is served from the domain root; forks are served from /<repo-name>
+          BASE_URL: ${{ github.repository != 'xarray-contrib/xarray-tutorial' && format('/{0}', github.event.repository.name) || '' }}
         run: |
-          jupyter-book build ./ --warningiserror --keep-going
+          jupyter-book build --html --execute --strict --ci
 
       - name: Dump Build Logs
         if: always()
         run: |
-          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
+          find _build/logs -type f -print -exec cat {} + 2>/dev/null || true
 
       - name: Save Build Folder
         if: always()
@@ -63,7 +68,7 @@ jobs:
   deploy:
     name: Deploy to GitHub Pages
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || github.repository != 'xarray-contrib/xarray-tutorial'
     runs-on: ubuntu-latest
     permissions:
       pages: write # deploy to GitHub Pages

@@ -1,0 +1,1 @@
+Xarray is a fiscally sponsored project of [NumFOCUS](https://numfocus.org), a nonprofit dedicated to supporting the open-source scientific computing community. Content licensed under the terms of the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0.html).

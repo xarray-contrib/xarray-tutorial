@@ -1,6 +1,6 @@
 # xarray-tutorial development setup
 
-This repository is a [Jupyter Book](https://jupyterbook.org) website (https://tutorial.xarray.dev). Most content is Jupyter notebooks (`.ipynb`) plus some MyST Markdown pages. See `CONTRIBUTING.md` for the human-facing guide and the content guidelines every page must follow.
+This repository is a [Jupyter Book 2](https://jupyterbook.org) website, built with [mystmd](https://mystmd.org) (https://tutorial.xarray.dev). Most content is Jupyter notebooks (`.ipynb`) plus some MyST Markdown pages. See `CONTRIBUTING.md` for the human-facing guide and the content guidelines every page must follow.
 
 ## Setup
 
@@ -13,14 +13,14 @@ pixi install
 ## Build the website
 
 ```bash
-pixi run build        # Executes notebooks and builds HTML; fails on warnings
-pixi run watch        # Build and serve with live reload
+pixi run build        # Executes notebooks and builds static HTML in _build/html; fails on errors
+pixi run watch        # Serve at http://localhost:3000 with live reload
 pixi run checklinks   # Check external links
 ```
 
-- Notebook execution is cached in `_build/.jupyter_cache`, so only changed notebooks re-execute. `pixi run list-cache` shows cached notebooks.
+- Notebook outputs are cached in `_build/execute`, keyed on the code, so only notebooks whose code changed re-execute. `pixi run clear-execute-cache` forces every notebook to re-execute.
 - To check a single notebook quickly, without building the whole book: `pixi run -- jupyter execute path/to/notebook.ipynb`
-- Execution errors and warnings fail the build. Execution logs are written to `_build/html/reports/`.
+- Execution errors fail the build (`--strict`). Notebooks execute in parallel, so two notebooks must not write the same file.
 
 ## Linting
 
@@ -29,7 +29,7 @@ pixi run precommit   # All pre-commit hooks (black, ruff, codespell, prettier, n
 pixi run zizmor      # GitHub Actions security linting
 ```
 
-`nbstripout` removes notebook outputs on commit, so committed notebooks never contain outputs.
+`nbstripout` removes notebook outputs on commit, so committed notebooks never contain outputs. It keeps cell ids and `metadata.kernelspec`: mystmd uses cell ids as project-wide identifiers and only executes notebooks that declare a kernelspec, so new notebooks need the `python3` kernelspec.
 
 The git pre-commit hook needs `pre-commit` from the pixi environment. Activate it with `pixi shell` first, or for one-off commands (as agents should), commit with `pixi run -- git commit ...`.
 
@@ -41,10 +41,10 @@ In Markdown files, write each paragraph or list item on a single line; don't har
 - Keep diffs small and focused on one change. Don't reformat, reword or "clean up" unrelated content in the same PR.
 
 - Follow the content guidelines in `CONTRIBUTING.md`: notebooks run top-to-bottom, use small and stable data sources, stay under 2GB of memory, and are concise.
-- Pages are built only if they are listed in `_toc.yml`. Add new pages there.
-- When moving or renaming a page, add an entry to `rediraffe_redirects` in `_config.yml` so old URLs keep working.
+- Pages are built only if they are listed in the `toc` in `myst.yml`. Add new pages there.
+- When moving or renaming a page, add a `/old-url -> /new-url` entry to `site.options.redirects` in `myst.yml` so old URLs keep working. URLs come from file names: numeric prefixes are dropped and underscores become hyphens (`fundamentals/02.1_indexing_Basic.ipynb` is served at `/fundamentals/indexing-basic`).
 - Edit `.ipynb` files as JSON carefully and keep them valid; don't add outputs or execution counts.
-- Link to API docs with intersphinx (e.g. `` {py:func}`xarray.open_dataset` ``) rather than hard-coded URLs where possible.
+- Link to API docs with cross-references (e.g. `[](xref:xarray#xarray.open_dataset)`; projects are listed under `project.references` in `myst.yml`) rather than hard-coded URLs where possible. Link to other pages with relative Markdown links to the file (e.g. `[](../fundamentals/01.1_io.ipynb)`). Sphinx roles such as `{py:func}` and `{doc}` are not supported.
 
 ## Code style in notebooks
 

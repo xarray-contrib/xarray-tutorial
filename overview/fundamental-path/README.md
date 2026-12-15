@@ -20,35 +20,35 @@ Launch cloud-hosted Jupyter Lab environment: [![Binder](https://mybinder.org/bad
 _Below are links to sections of this website that are part of this journey_:
 
 ```{dropdown} Introduction
-{doc}`../../overview/get-started`
+[](../../overview/get-started.md)
 ```
 
 ```{dropdown} Introduction to Xarray
-{doc}`../../fundamentals/01_datastructures`
+[](../../fundamentals/01_datastructures.ipynb)
 
-{doc}`../../fundamentals/01.1_io`
+[](../../fundamentals/01.1_io.ipynb)
 ```
 
 ```{dropdown} Working with Labeled Data
-{doc}`../../fundamentals/02.1_indexing_Basic`
+[](../../fundamentals/02.1_indexing_Basic.ipynb)
 ```
 
 ```{dropdown} Computation
-{doc}`../../fundamentals/03.1_computation_with_xarray`
+[](../../fundamentals/03.1_computation_with_xarray.ipynb)
 
-{doc}`../../fundamentals/02.3_aligning_data_objects`
+[](../../fundamentals/02.3_aligning_data_objects.ipynb)
 
-{doc}`../../fundamentals/03.2_groupby_with_xarray`
+[](../../fundamentals/03.2_groupby_with_xarray.ipynb)
 ```
 
 ```{dropdown} Plotting and Visualization
-{doc}`../../fundamentals/04.1_basic_plotting`
+[](../../fundamentals/04.1_basic_plotting.ipynb)
 
-{doc}`../../fundamentals/04.2_faceting`
+[](../../fundamentals/04.2_faceting.ipynb)
 
-{doc}`../../fundamentals/04.3_geographic_plotting`
+[](../../fundamentals/04.3_geographic_plotting.ipynb)
 ```
 
 ```{dropdown} Xarray Ecosystem
-{doc}`../../intermediate/xarray_ecosystem`
+[](../../intermediate/xarray_ecosystem.ipynb)
 ```

@@ -61,18 +61,16 @@ platforms = ["osx-arm64", "linux-64", "win-64"]
 
 [tool.pixi.tasks]
 tutorial = { cmd = "jupyter lab --LabApp.default_url='/lab/tree/overview/xarray-in-45-min.ipynb'", description = "Launch JupyterLab at the 'Xarray in 45 minutes' notebook" }
-build = { cmd = "jupyter-book build ./ --warningiserror --keep-going", description = "Build the website (executes notebooks), failing on warnings" }
+build = { cmd = "jupyter-book build --html --execute --strict", description = "Build the website (executes notebooks), failing on errors" }
 precommit = { cmd = "pre-commit run --all", description = "Run all pre-commit hooks (formatting, linting) on all files" }
 zizmor = { cmd = "pre-commit run zizmor --all-files", description = "Lint GitHub Actions workflows for security issues" }
-checklinks = { cmd = "jupyter-book build ./ --builder linkcheck", description = "Check external links in the website" }
-# To clear a specific notebook pass ID number: jcache cache -p _build/.jupyter_cache remove 28
-# To clear all cached notebooks: jupyter-book clean . --all"
-clear-cache = { cmd = "jupyter-book clean .", description = "Remove built HTML (keeps executed notebook cache)" }
-watch = { cmd = "jupyter-book config sphinx ./ && sphinx-autobuild ./ _build/html -b html --re-ignore '_build/.*'", description = "Build and serve with live reload" }
-list-cache = { cmd = "jcache cache -p _build/.jupyter_cache list", description = "List cached executed notebooks and their IDs" }
+checklinks = { cmd = "jupyter-book build --html --check-links --strict", description = "Check external links in the website" }
+clear-cache = { cmd = "jupyter-book clean --html --site --yes", description = "Remove the built site (keeps the executed notebook cache)" }
+clear-execute-cache = { cmd = "jupyter-book clean --execute --yes", description = "Remove cached notebook outputs so every notebook re-executes" }
+watch = { cmd = "jupyter-book start --execute", description = "Build and serve with live reload" }
 
 [tool.pixi.dependencies]
-jupyter-book = ">=1.0.4.post1,<2"
+jupyter-book = ">=2.2.0,<3"
 pre-commit = ">=4.7.0,<5"
 dask-labextension = ">=7.0.0,<8"
 jupyterlab = ">=4.7.0,<5"
@@ -99,11 +97,6 @@ pooch = ">=1.9.0,<2"
 rioxarray = ">=0.25.2,<0.26"
 scikit-learn = ">=1.10.0,<2"
 scipy = ">=1.18.1,<2"
-sphinx-codeautolink = ">=0.20.0,<0.21"
-sphinxcontrib-mermaid = ">=2.1.1,<3"
-sphinx-notfound-page = ">=1.1.0,<2"
-sphinx-autobuild = ">=2025.8.25,<2026"
-sphinxext-rediraffe = ">=0.3.0,<0.4"
 s3fs = ">=2026.9.0,<2027"
 xarray = ">=2026.12.0,<2027"
 zarr = ">=3.4.2,<4"
@@ -113,3 +106,4 @@ imageio = ">=2.38.2,<3"
 intake = ">=2.0.9,<3"
 intake-xarray = ">=2.0.0,<3"
 h5py = ">=3.16.0,<4"
+nodejs = ">=22"

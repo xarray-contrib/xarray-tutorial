@@ -34,13 +34,13 @@ jobs:
         run: |
           dot -c
 
-      - name: Build JupyterBook
+      - name: Build Jupyter Book
         id: jb-build
         continue-on-error: true
         run: |
-          jupyter-book build ./ --warningiserror --keep-going
+          jupyter-book build --html --execute --strict --ci
 
       - name: Dump Build Logs
         if: steps.jb-build.outcome == 'failure'
         run: |
-          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
+          find _build/logs -type f -print -exec cat {} + 2>/dev/null || true

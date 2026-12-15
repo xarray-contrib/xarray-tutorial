@@ -42,9 +42,9 @@ Please note that examples submitted to this repository should follow these guide
 
 Some practical notes on how the website is built:
 
-- Only pages listed in [`_toc.yml`](https://github.com/xarray-contrib/xarray-tutorial/blob/main/_toc.yml) are built, so add new pages there.
-- If you move or rename a page, add an entry to `rediraffe_redirects` in `_config.yml` so old links keep working.
-- Notebook outputs are stripped automatically when you commit (by the `nbstripout` pre-commit hook). Outputs on the website come from executing notebooks during the build.
+- Only pages listed in the `toc` section of [`myst.yml`](https://github.com/xarray-contrib/xarray-tutorial/blob/main/myst.yml) are built, so add new pages there.
+- If you move or rename a page, add a `/old-url -> /new-url` entry under `site.options.redirects` in `myst.yml` so old links keep working.
+- Notebook outputs are stripped automatically when you commit (by the `nbstripout` pre-commit hook). Outputs on the website come from executing notebooks during the build. Keep the notebook's `python3` kernelspec: notebooks without one are not executed.
 
 ## Contribution process
 
@@ -82,7 +82,7 @@ pre-commit install
 
 ### Add content
 
-Develop your new content on a branch. See [Jupyter Book Docs](https://jupyterbook.org/en/stable/intro.html) for guides on adding `.md`, `.ipynb` and other content.
+Develop your new content on a branch. See the [Jupyter Book docs](https://jupyterbook.org) and the [MyST guide](https://mystmd.org/guide) for guides on adding `.md`, `.ipynb` and other content.
 
 ```
 git checkout -b newcontent
@@ -92,11 +92,11 @@ git commit -m "added pages x,y and improved z"
 
 ### Preview your changes
 
-Running Jupyter Book will execute notebooks and render HTML pages for the website. Be sure to fix any execution errors and preview the website in your web browser (open `_build/html/index.html`) to make sure everything looks good!
+Running Jupyter Book will execute notebooks and render HTML pages for the website. Be sure to fix any execution errors and preview the website in your web browser (run `pixi run watch` and open http://localhost:3000) to make sure everything looks good!
 
 ```
 pixi run build
-# Or "jupyter-book build ./ --warningiserror --keep-going"
+# Or "jupyter-book build --html --execute --strict"
 ```
 
 Executed notebooks are cached, so only notebooks you changed re-execute on later builds. Other useful commands:
@@ -105,7 +105,8 @@ Executed notebooks are cached, so only notebooks you changed re-execute on later
 pixi run watch        # build and serve with live reload
 pixi run precommit    # run all formatting and linting checks
 pixi run checklinks   # check external links
-pixi run clear-cache  # remove built HTML
+pixi run clear-cache  # remove the built site
+pixi run clear-execute-cache  # re-execute every notebook on the next build
 pixi task list        # list all available tasks
 ```
 
