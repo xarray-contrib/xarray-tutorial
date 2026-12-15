@@ -1,0 +1,148 @@
+version: 1
+project:
+  title: ''
+  authors:
+    - name: The Xarray Community
+  copyright: '2025'
+  exclude:
+    - .github
+    - .pixi
+  github: xarray-contrib/xarray-tutorial
+  thebe:
+    binder:
+      repo: xarray-contrib/xarray-tutorial
+      provider: github
+      url: https://mybinder.org
+      ref: main
+  bibliography:
+    - reference/references.bib
+  exports:
+    - format: pdf
+      template: plain_latex_book
+      output: exports/book.pdf
+  toc:
+    - file: intro.md
+    - title: Overview
+      children:
+        - file: overview/get-started.md
+        - file: overview/xarray-in-45-min.ipynb
+        - file: overview/learning-paths.md
+          children:
+            - file: overview/fundamental-path/README.md
+            - file: overview/intermediate-path/README.md
+            - file: overview/hierarchical-path/README.md
+    - title: Fundamentals
+      children:
+        - file: fundamentals/01_data_structures.md
+          children:
+            - file: fundamentals/01_datastructures.ipynb
+            - file: fundamentals/01.1_creating_data_structures.ipynb
+            - file: fundamentals/01.1_io.ipynb
+            - file: fundamentals/01_datatree_hierarchical_data.ipynb
+        - file: fundamentals/02_labeled_data.md
+          children:
+            - file: fundamentals/02.1_indexing_Basic.ipynb
+            - file: fundamentals/02.2_manipulating_dimensions.ipynb
+        - file: fundamentals/03_computation.md
+          children:
+            - file: fundamentals/03.1_computation_with_xarray.ipynb
+            - file: fundamentals/02.3_aligning_data_objects.ipynb
+            - file: fundamentals/03.2_groupby_with_xarray.ipynb
+            - file: fundamentals/03.3_windowed.ipynb
+            - file: fundamentals/03.4_weighted.ipynb
+        - file: fundamentals/04.0_plotting.md
+          children:
+            - file: fundamentals/04.1_basic_plotting.ipynb
+            - file: fundamentals/04.2_faceting.ipynb
+            - file: fundamentals/04.3_geographic_plotting.ipynb
+    - title: Intermediate
+      children:
+        - file: intermediate/computation/index.md
+          children:
+            - file: >-
+                intermediate/computation/01-high-level-computation-patterns.ipynb
+            - file: intermediate/computation/hierarchical_computation.ipynb
+        - file: intermediate/indexing/indexing.md
+          children:
+            - file: intermediate/indexing/advanced-indexing.ipynb
+            - file: intermediate/indexing/boolean-masking-indexing.ipynb
+            - file: intermediate/indexing/why-an-index.ipynb
+        - file: intermediate/xarray_and_dask.ipynb
+        - file: intermediate/intro-to-zarr.ipynb
+        - file: intermediate/storage_formats.ipynb
+        - file: intermediate/xarray_ecosystem.ipynb
+        - file: intermediate/hvplot.ipynb
+        - file: intermediate/datastructures-intermediate.ipynb
+        - file: intermediate/BiologyDataset.ipynb
+        - file: intermediate/hierarchical_zarr_store.ipynb
+        - file: intermediate/remote_data/index.md
+          children:
+            - file: intermediate/remote_data/cmip6-cloud.ipynb
+            - file: intermediate/remote_data/remote-data.ipynb
+        - file: intermediate/cataloging.ipynb
+        - file: intermediate/data_cleaning/05.1_intro.md
+          children:
+            - file: intermediate/data_cleaning/05.2_examples.md
+            - file: intermediate/data_cleaning/05.3_ice_velocity.ipynb
+            - file: intermediate/data_cleaning/05.4_contributing.md
+            - file: intermediate/data_cleaning/05.5_scipy_talk.md
+    - title: Advanced
+      children:
+        - file: advanced/indexing/indexing.md
+          children:
+            - file: advanced/indexing/why-trees.md
+        - file: advanced/parallel-intro.md
+        - file: advanced/apply_ufunc/apply_ufunc.md
+          children:
+            - file: advanced/apply_ufunc/simple_numpy_apply_ufunc.ipynb
+            - file: advanced/apply_ufunc/core-dimensions.ipynb
+            - file: advanced/apply_ufunc/complex-output-numpy.ipynb
+            - file: advanced/apply_ufunc/automatic-vectorizing-numpy.ipynb
+            - file: advanced/apply_ufunc/dask_apply_ufunc.ipynb
+            - file: advanced/apply_ufunc/numba-vectorization.ipynb
+            - file: advanced/apply_ufunc/example-interp.ipynb
+        - file: advanced/map_blocks/map_blocks.md
+          children:
+            - file: advanced/map_blocks/simple_map_blocks.ipynb
+        - file: advanced/backends/backends.md
+          children:
+            - file: advanced/backends/intro-backends.ipynb
+            - file: advanced/backends/create_custom_backend.ipynb
+            - file: advanced/backends/1.Backend_without_Lazy_Loading.ipynb
+            - file: advanced/backends/2.Backend_with_Lazy_Loading.ipynb
+            - file: advanced/backends/rasterio_backend.ipynb
+        - file: advanced/accessors/accessors.md
+          children:
+            - file: advanced/accessors/01_accessor_examples.ipynb
+    - title: Workshops
+      children:
+        - file: workshops/scipy2026/index.ipynb
+        - file: workshops/scipy2025/index.ipynb
+        - file: workshops/scipy2024/index.ipynb
+        - file: workshops/scipy2023/README.md
+        - file: workshops/thinking-like-xarray/README.md
+          children:
+            - url: >-
+                https://tutorial.xarray.dev/intermediate/01-high-level-computation-patterns
+              title: High-level computation patterns
+        - file: workshops/oceanhackweek2020/README.md
+          children:
+            - url: https://tutorial.xarray.dev/overview/xarray-in-45-min
+              title: Xarray in 45 minutes
+        - file: workshops/online-tutorial-series/README.md
+          children:
+            - file: workshops/online-tutorial-series/01_xarray_fundamentals.ipynb
+            - file: workshops/online-tutorial-series/02_indexing.ipynb
+            - file: workshops/online-tutorial-series/03_computation.ipynb
+    - title: Reference
+      children:
+        - file: CONTRIBUTING.md
+        - file: reference/resources.md
+        - file: reference/glossary.md
+site:
+  options:
+    logo: images/logo.png
+    favicon: images/favicon.ico
+    analytics_google: G-JRQHYVFQR7
+    folders: true
+  template: book-theme
