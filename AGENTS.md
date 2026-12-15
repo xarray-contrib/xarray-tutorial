@@ -31,6 +31,8 @@ pixi run zizmor      # GitHub Actions security linting
 
 `nbstripout` removes notebook outputs on commit, so committed notebooks never contain outputs.
 
+The git pre-commit hook needs `pre-commit` from the pixi environment. Activate it with `pixi shell` first, or for one-off commands (as agents should), commit with `pixi run -- git commit ...`.
+
 In Markdown files, write each paragraph or list item on a single line; don't hard-wrap prose. Prettier enforces this (`proseWrap = "never"` in `.prettierrc.toml`). Put blank lines inside MyST `:::` fences so prettier doesn't join them onto one line.
 
 ## Content guidelines
