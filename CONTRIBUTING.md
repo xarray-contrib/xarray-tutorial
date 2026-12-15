@@ -26,7 +26,7 @@ Agreeing on the approach first can save you time and helps keep the tutorial con
 Keep each pull request small and focused on one change, and reference the related issue in its description (e.g. "Closes #123").
 
 ```{seealso}
-The Project Pythia Foundations material on [GitHub](https://foundations.projectpythia.org/foundations/getting-started-github.html) and GitHub workflows is a great place to start if you are new to this.
+The Project Pythia Foundations material on [GitHub](https://foundations.projectpythia.org/foundations/getting-started-github/) and GitHub workflows is a great place to start if you are new to this.
 ```
 
 ## Content Guidelines
