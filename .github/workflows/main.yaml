@@ -31,21 +31,21 @@ jobs:
           path: _build
           # A new cache is saved whenever book content or the pixi environment changes. Restoring the
           # closest match for the same environment means only changed notebooks re-execute.
-          # NOTE: bump "v1" to force re-executing every notebook
-          key: jupyterbook-v1-${{ hashFiles('pixi.lock') }}-${{ hashFiles('**/*.ipynb', '**/*.md', '_config.yml', '_toc.yml') }}
+          # NOTE: bump "v2" to force re-executing every notebook
+          key: jupyterbook-v2-${{ hashFiles('pixi.lock') }}-${{ hashFiles('**/*.ipynb', '**/*.md', 'myst.yml') }}
           restore-keys: |
-            jupyterbook-v1-${{ hashFiles('pixi.lock') }}-
+            jupyterbook-v2-${{ hashFiles('pixi.lock') }}-
 
       - uses: $/.github/actions/setup-pixi
 
-      - name: Build JupyterBook
+      - name: Build Jupyter Book
         run: |
-          jupyter-book build ./ --warningiserror --keep-going
+          jupyter-book build --html --execute --strict --ci
 
       - name: Dump Build Logs
         if: always()
         run: |
-          find _build/html/reports -name '*.log' -print -exec cat {} + 2>/dev/null || true
+          find _build/logs -type f -print -exec cat {} + 2>/dev/null || true
 
       - name: Save Build Folder
         if: always()
