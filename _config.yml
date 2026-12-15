@@ -88,6 +88,22 @@ sphinx:
       workshops/scipy2022/README.md: overview/fundamental-path/README.md
       fundamentals/02.1_working_with_labeled_data.ipynb: fundamentals/02.1_indexing_Basic.ipynb
 
+    # `pixi run checklinks` settings
+    # Skip anchors linkcheck can't see: '^!' is the Sphinx default; GitHub line anchors (#L618, #L10-L20) are added by JavaScript
+    linkcheck_anchors_ignore: ['^!', '^L\d+(-L\d+)?$']
+    # Dynamic pages that time out for automated requests but work in a browser
+    linkcheck_ignore: ['^https://disc\.gsfc\.nasa\.gov/']
+    # myst-nb has no output priority list for the linkcheck builder; give it one to avoid mystnb.mime_priority warnings
+    nb_mime_priority_overrides:
+      - ['linkcheck', 'text/html', 10]
+      - ['linkcheck', 'application/javascript', 20]
+      - ['linkcheck', 'image/svg+xml', 30]
+      - ['linkcheck', 'image/png', 40]
+      - ['linkcheck', 'image/jpeg', 50]
+      - ['linkcheck', 'text/markdown', 60]
+      - ['linkcheck', 'text/latex', 70]
+      - ['linkcheck', 'text/plain', 80]
+
     bibtex_reference_style: author_year # or label, super, \supercite
 
     intersphinx_mapping:
