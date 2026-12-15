@@ -6,7 +6,7 @@ This tutorial repository is a great opportunity to start contributing to Xarray.
 
 - Make fixes, add content or improvements using [GitHub Pull Requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests), the sections below go over this process in more detail.
 
-## Open an issue before a pull request
+## Consider opening an issue before a pull request
 
 Small, clear-cut fixes can go straight to a pull request:
 
@@ -14,14 +14,14 @@ Small, clear-cut fixes can go straight to a pull request:
 - broken links
 - code that errors or no longer matches current Xarray behavior
 
-Everything else needs an [issue](https://github.com/xarray-contrib/xarray-tutorial/issues) first, so you can discuss it with maintainers before you start writing. This includes:
+For anything larger, we recommend opening an [issue](https://github.com/xarray-contrib/xarray-tutorial/issues) first to discuss it with maintainers before you start writing. For example:
 
 - new notebooks, pages or sections
 - rewriting or restructuring existing content
 - stylistic changes, such as rewording, reformatting or changing how examples are written
 - changes to the build, CI or environment
 
-This saves you from spending time on a pull request that may not be accepted, and keeps the tutorial consistent. Pull requests for these kinds of changes without a prior discussion may be closed.
+Agreeing on the approach first can save you time and helps keep the tutorial consistent.
 
 Keep each pull request small and focused on one change, and reference the related issue in its description (e.g. "Closes #123").
 

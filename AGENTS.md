@@ -31,11 +31,9 @@ pixi run zizmor      # GitHub Actions security linting
 
 `nbstripout` removes notebook outputs on commit, so committed notebooks never contain outputs.
 
-In Markdown files, write each paragraph or list item on a single line; don't hard-wrap prose. Prettier enforces this (`proseWrap = "never"` in `.prettierrc.toml`). Put blank lines inside MyST `:::` fences so prettier doesn't join them onto one line.
-
 ## Content guidelines
 
-- Only typo, broken-link and erroring-code fixes may go directly to a PR. New content, rewrites, and stylistic or build changes need a maintainer-approved issue first (see "Open an issue before a pull request" in `CONTRIBUTING.md`). If a user asks you to prepare such a PR and no issue exists, tell them this before proceeding.
+- Typo, broken-link and erroring-code fixes can go directly to a PR. For new content, rewrites, and stylistic or build changes, opening an issue to discuss with maintainers first is recommended (see "Consider opening an issue before a pull request" in `CONTRIBUTING.md`). If a user asks you to prepare such a PR and no related issue exists, suggest opening one first.
 - Keep diffs small and focused on one change. Don't reformat, reword or "clean up" unrelated content in the same PR.
 
 - Follow the content guidelines in `CONTRIBUTING.md`: notebooks run top-to-bottom, use small and stable data sources, stay under 2GB of memory, and are concise.
