@@ -26,6 +26,14 @@ project:
       provider: github
       url: https://mybinder.org
       ref: main
+  error_rules:
+    # `pixi run checklinks`: dynamic pages that time out for automated requests but work in a browser.
+    # Keys are exact URLs (Sphinx's linkcheck_ignore took regular expressions).
+    - rule: link-resolves
+      severity: ignore
+      keys:
+        - https://disc.gsfc.nasa.gov/datasets/GPM_3IMERGHH_07/summary
+        - https://disc.gsfc.nasa.gov/datasets/M2T1NXFLX_5.12.4/summary
   settings:
     # Drop '<Figure size ...>' text next to rendered plots, without a warning per output
     output_matplotlib_strings: remove
