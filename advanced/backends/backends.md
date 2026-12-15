@@ -42,6 +42,6 @@ Follow the tutorials on creating a new backend for binary files.
 
 - [cfgrib](https://github.com/ecmwf/cfgrib) - GRIB
 - [tiledb](https://github.com/TileDB-Inc/TileDB-CF-Py) - TileDB
-- [rioxarray](https://corteva.github.io/rioxarray/stable/) - GeoTIFF, JPEG-2000, ESRI-hdr, etc (via GDAL)
+- [rioxarray](https://vylor.github.io/rioxarray/stable/) - GeoTIFF, JPEG-2000, ESRI-hdr, etc (via GDAL)
 - [xarray-sentinel](https://github.com/bopen/xarray-sentinel) - Sentinel-1 SAFE
 - ...

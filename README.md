@@ -20,7 +20,7 @@ This tutorial is available to run within [Github Codespaces](https://github.com/
 
 ☝️ Click the button above to go to options window to launch a Github codespace.
 
-GitHub currently gives every user [120 vCPU hours per month for free](https://docs.github.com/en/billing/managing-billing-for-github-codespaces/about-billing-for-github-codespaces#monthly-included-storage-and-core-hours-for-personal-accounts), beyond that you must pay. **So be sure to explicitly stop or shut down your codespace when you are done by going to this page (https://github.com/codespaces).**
+GitHub currently gives every user [120 vCPU hours per month for free](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces), beyond that you must pay. **So be sure to explicitly stop or shut down your codespace when you are done by going to this page (https://github.com/codespaces).**
 
 You can also use the GitHub CLI to launch a codespace
 
