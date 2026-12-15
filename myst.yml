@@ -7,7 +7,19 @@ project:
   exclude:
     - .github
     - .pixi
+    - README.md
+    - AGENTS.md
+    - CLAUDE.md
   github: xarray-contrib/xarray-tutorial
+  # Sphinx inventories for cross-references, used as [](xref:xarray#xarray.open_dataset)
+  references:
+    xarray: https://docs.xarray.dev/en/stable/
+    numpy: https://numpy.org/doc/stable/
+    pandas: https://pandas.pydata.org/docs/
+    scipy: https://docs.scipy.org/doc/scipy/
+    python: https://docs.python.org/3/
+    dask: https://docs.dask.org/en/stable/
+    matplotlib: https://matplotlib.org/stable/
   thebe:
     binder:
       repo: xarray-contrib/xarray-tutorial
@@ -16,10 +28,6 @@ project:
       ref: main
   bibliography:
     - reference/references.bib
-  exports:
-    - format: pdf
-      template: plain_latex_book
-      output: exports/book.pdf
   toc:
     - file: intro.md
     - title: Overview
